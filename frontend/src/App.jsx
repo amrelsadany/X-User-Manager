@@ -10,12 +10,14 @@ import AddUserModal from "./components/modals/AddUserModal";
 import EditUserModal from "./components/modals/EditUserModal";
 import DeleteConfirmModal from "./components/modals/DeleteConfirmModal";
 import MarkReadConfirmModal from "./components/modals/MarkReadConfirmModal";
+import OpenAllConfirmModal from "./components/modals/OpenAllConfirmModal";
 
 // Styles
 import { styles } from "./styles/appStyles";
 
 // API
 import * as api from "./utils/api";
+import { openUrlsInNewWindow } from "./utils/extensionBridge";
 
 function App({ onAuthError }) {
   const [users, setUsers] = useState([]);
@@ -36,6 +38,7 @@ function App({ onAuthError }) {
   const [deletingUser, setDeletingUser] = useState(null);
   const [markingAsReadUser, setMarkingAsReadUser] = useState(null);
   const [showAddModal, setShowAddModal] = useState(false);
+  const [showOpenAllModal, setShowOpenAllModal] = useState(false);
 
   // Set body styles on mount
   useEffect(() => {
@@ -104,6 +107,9 @@ function App({ onAuthError }) {
   const currentUsers = displayedUsers.slice(indexOfFirstItem, indexOfLastItem);
   const totalPages = Math.ceil(displayedUsers.length / itemsPerPage);
 
+  // Every URL in the active list (all pages, not just the visible one)
+  const urlsToOpen = displayedUsers.map((u) => u.url).filter(Boolean);
+
   const handlePageChange = (pageNumber) => {
     setCurrentPage(pageNumber);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -137,6 +143,7 @@ function App({ onAuthError }) {
             setCurrentPage(1);
           }}
           onAddClick={() => setShowAddModal(true)}
+          onOpenAllClick={() => setShowOpenAllModal(true)}
           hoveredButton={hoveredButton}
           setHoveredButton={setHoveredButton}
         />
@@ -176,6 +183,21 @@ function App({ onAuthError }) {
               />
             )}
           </>
+        )}
+
+        {/* Open All Confirmation */}
+        {showOpenAllModal && (
+          <OpenAllConfirmModal
+            count={urlsToOpen.length}
+            listLabel={viewMode}
+            onClose={() => setShowOpenAllModal(false)}
+            onConfirm={async () => {
+              await openUrlsInNewWindow(urlsToOpen);
+              setShowOpenAllModal(false);
+            }}
+            hoveredButton={hoveredButton}
+            setHoveredButton={setHoveredButton}
+          />
         )}
 
         {/* Add User Modal */}

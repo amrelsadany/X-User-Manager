@@ -1,8 +1,8 @@
 import React from 'react';
-import { Plus } from 'lucide-react';
+import { Plus, ExternalLink } from 'lucide-react';
 import { styles } from '../styles/appStyles';
 
-export default function Header({ usersCount, viewMode, onViewModeChange, onAddClick, hoveredButton, setHoveredButton }) {
+export default function Header({ usersCount, viewMode, onViewModeChange, onAddClick, onOpenAllClick, hoveredButton, setHoveredButton }) {
   return (
     <div style={styles.header}>
       <div>
@@ -39,18 +39,35 @@ export default function Header({ usersCount, viewMode, onViewModeChange, onAddCl
           {usersCount} total user{usersCount !== 1 ? 's' : ''}
         </p>
       </div>
-      <button
-        onClick={onAddClick}
-        style={{
-          ...styles.addButton,
-          ...(hoveredButton === "add" ? styles.addButtonHover : {}),
-        }}
-        onMouseEnter={() => setHoveredButton("add")}
-        onMouseLeave={() => setHoveredButton(null)}
-      >
-        <Plus size={20} />
-        Add User
-      </button>
+      <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+        <button
+          onClick={onOpenAllClick}
+          disabled={usersCount === 0}
+          style={{
+            ...styles.openAllButton,
+            ...(hoveredButton === "open-all" && usersCount > 0 ? styles.openAllButtonHover : {}),
+            ...(usersCount === 0 ? styles.openAllButtonDisabled : {}),
+          }}
+          onMouseEnter={() => setHoveredButton("open-all")}
+          onMouseLeave={() => setHoveredButton(null)}
+          title="Open every URL in this list as tabs in a new window"
+        >
+          <ExternalLink size={20} />
+          Open All
+        </button>
+        <button
+          onClick={onAddClick}
+          style={{
+            ...styles.addButton,
+            ...(hoveredButton === "add" ? styles.addButtonHover : {}),
+          }}
+          onMouseEnter={() => setHoveredButton("add")}
+          onMouseLeave={() => setHoveredButton(null)}
+        >
+          <Plus size={20} />
+          Add User
+        </button>
+      </div>
     </div>
   );
 }

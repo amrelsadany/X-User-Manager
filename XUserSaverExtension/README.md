@@ -155,6 +155,19 @@ When you check "Mark as read immediately":
 
 ---
 
+## 🪟 Open All in a New Window (v2.2.0)
+
+The web app's **Open All** button opens every URL in the current list (Unread or Read, across all pages) as tabs in a single new browser window. A web page can't do that on its own, so the extension does it:
+
+- `content.js` runs only on the web app's origins and relays the page's request to the extension.
+- `background.js` validates the URLs (http/https only) and calls `chrome.windows.create({ url: [...] })`.
+
+**Trusted origins** are listed under `content_scripts[0].matches` in `manifest.json`: the production frontend plus `localhost` / `127.0.0.1`. If you deploy the frontend somewhere else, add its origin there.
+
+**After updating:** go to `chrome://extensions`, click **Reload** on the extension, then refresh any open User Manager tab so the content script is injected. If the app says it can't reach the extension, it is usually one of those two steps.
+
+---
+
 ## 🆚 Comparison with Previous Versions
 
 | Feature | This Version | Previous Versions |
