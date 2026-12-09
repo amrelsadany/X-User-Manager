@@ -38,6 +38,28 @@ export const styles = {
   addButtonHover: {
     backgroundColor: "#059669",
   },
+  openAllButton: {
+    display: "flex",
+    alignItems: "center",
+    gap: "0.5rem",
+    padding: "0.75rem 1.25rem",
+    backgroundColor: "#4f46e5",
+    color: "white",
+    border: "none",
+    borderRadius: "0.5rem",
+    cursor: "pointer",
+    fontSize: "1rem",
+    fontWeight: "600",
+    transition: "background-color 0.2s",
+    fontFamily: '"Montserrat", sans-serif',
+  },
+  openAllButtonHover: {
+    backgroundColor: "#4338ca",
+  },
+  openAllButtonDisabled: {
+    backgroundColor: "#9ca3af",
+    cursor: "not-allowed",
+  },
   errorBox: {
     backgroundColor: "#fef2f2",
     border: "1px solid #fecaca",
